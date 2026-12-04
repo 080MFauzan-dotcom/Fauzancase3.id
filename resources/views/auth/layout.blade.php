@@ -7,7 +7,7 @@
     <style>
         :root {
             color-scheme: light;
-            --auth-bg: #ffffff;
+            --auth-bg: white;
             --auth-ink: #24243b;
             --auth-muted: #66677b;
             --auth-border: #dedee9;
@@ -31,7 +31,7 @@
             color: white;
             background-image:
                 radial-gradient(circle, #ffffff1b 1px, transparent 1.35px),
-                linear-gradient(180deg, #30276f 0%, #4d3db1 54%, #6f5ee5 100%);
+                linear-gradient(180deg, #30276f 0%, #4d3db1 54%, #e55e5e 100%);
             background-size: 22px 22px, 100% 100%;
         }
         .auth-showcase:before, .auth-showcase:after {

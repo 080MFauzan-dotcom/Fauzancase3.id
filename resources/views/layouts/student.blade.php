@@ -11,7 +11,7 @@
             --muted: #626477;
             --line: #ececf3;
             --paper: #ffffff;
-            --canvas: #f7f7fb;
+            --canvas: white;
             --violet: #6858e8;
             --violet-dark: #4c3fd2;
             --sidebar: #202039;

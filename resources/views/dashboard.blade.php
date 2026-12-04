@@ -7,17 +7,17 @@
     .dashboard-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
     .dashboard-heading h1 { margin: 6px 0 4px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -1.2px; }
     .dashboard-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-    .welcome-banner { position: relative; display: flex; min-height: 184px; overflow: hidden; align-items: center; justify-content: space-between; gap: 22px; padding: 27px 30px; border: 1px solid #ffffff25; border-radius: 20px; color: white; background: linear-gradient(112deg, #4237ac 0%, #6555df 62%, #8778ed 100%); box-shadow: 0 14px 34px #6256dc20; }
+    .welcome-banner { position: relative; display: flex; min-height: 184px; overflow: hidden; align-items: center; justify-content: space-between; gap: 22px; padding: 27px 30px; border: 1px solid #ffffff25; border-radius: 20px; color: white; background: linear-gradient(112deg, #ac3737 0%, #df5557 62%, #8778ed 100%); box-shadow: 0 14px 34px #6256dc20; }
     .welcome-banner:before { position: absolute; content: ""; width: 250px; height: 250px; right: 180px; top: -125px; border: 1px solid #ffffff25; border-radius: 50%; box-shadow: 0 0 0 28px #ffffff08, 0 0 0 56px #ffffff06; }
     .welcome-copy { position: relative; z-index: 1; max-width: 470px; }
-    .welcome-copy .eyebrow { color: #eeebff; font-size: 10px; font-weight: 800; }
+    .welcome-copy .eyebrow { color: white; font-size: 10px; font-weight: 800; }
     .welcome-copy h2 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.8px; }
-    .welcome-copy p { margin: 0; color: #f3f1ff; font-size: 12px; font-weight: 500; line-height: 1.65; }
+    .welcome-copy p { margin: 0; color: white; font-size: 12px; font-weight: 500; line-height: 1.65; }
     .focus-card { position: relative; z-index: 1; width: min(100%, 270px); flex: 0 0 auto; padding: 15px; border: 1px solid #ffffff50; border-radius: 15px; background: #ffffff19; box-shadow: 0 12px 25px #29207120; backdrop-filter: blur(8px); }
     .focus-card-head { display: flex; align-items: center; gap: 7px; color: #eeebff; font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
     .focus-pulse { width: 7px; height: 7px; border-radius: 50%; background: #b7ffdb; box-shadow: 0 0 0 4px #b7ffdb20; }
     .focus-title { overflow: hidden; margin: 12px 0 4px; color: white; font-size: 14px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
-    .focus-course { overflow: hidden; color: #e6e2ff; font-size: 10px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+    .focus-course { overflow: hidden; color: white; font-size: 10px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
     .focus-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; padding-top: 11px; border-top: 1px solid #ffffff2c; }
     .focus-caption { color: #e6e2ff; font-size: 9px; }
     .focus-due { padding: 5px 8px; border-radius: 7px; color: #473411; background: #ffe2a8; font-size: 9px; font-weight: 800; white-space: nowrap; }
@@ -33,7 +33,7 @@
     .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .stat-label { color: var(--muted); font-size: 11px; font-weight: 700; }
     .stat-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; }
-    .stat-violet { color: #6254dc; background: #f0eeff; }
+    .stat-violet { color: #6254dc; background: white; }
     .stat-blue { color: #3478b7; background: #eaf5ff; }
     .stat-green { color: #287b60; background: #e8f7f1; }
     .stat-orange { color: #ac6727; background: #fff3e8; }
@@ -89,7 +89,7 @@
     .dashboard-heading p { color: var(--ink); font-size: 14px; font-weight: 600; }
     .welcome-copy p { color: #fff; font-size: 13px; font-weight: 650; }
     .focus-card-head, .focus-caption { color: #fff; font-weight: 750; }
-    .focus-course { color: #f3f1ff; font-size: 11px; font-weight: 650; }
+    .focus-course { color: white; font-size: 11px; font-weight: 650; }
     .stat-label { color: var(--ink); font-size: 12px; font-weight: 800; }
     .stat-foot, .weekly-chart-caption, .panel-subtitle, .status-text, .upcoming-date {
         color: var(--muted);
