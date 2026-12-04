@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\QuizController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,9 +32,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-    Route::get('/latihan-soal', [QuizController::class, 'index'])->name('quizzes.index');
-    Route::get('/latihan-soal/{subject}', [QuizController::class, 'show'])->where('subject', '[a-z0-9-]+')->name('quizzes.show');
-    Route::post('/latihan-soal/{subject}', [QuizController::class, 'submit'])->where('subject', '[a-z0-9-]+')->name('quizzes.submit');
     Route::get('/tasks/trash', [TaskController::class, 'trash'])->name('tasks.trash');
     Route::post('/tasks/{task}/restore', [TaskController::class, 'restore'])->whereNumber('task')->name('tasks.restore');
     Route::delete('/tasks/{task}/force-delete', [TaskController::class, 'forceDelete'])->whereNumber('task')->name('tasks.force-delete');

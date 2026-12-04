@@ -4,9 +4,6 @@
 
 @section('content')
 <main class="auth-card">
-    <button class="auth-theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Ganti tema">
-        <span aria-hidden="true">☾</span>
-    </button>
     <h1>Selamat datang</h1>
     <p class="subtitle">Masuk untuk mengelola tugas kuliahmu.</p>
 

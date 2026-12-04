@@ -101,26 +101,6 @@
     .course-tag, .due-badge, .count-chip { font-size: 10px; font-weight: 800; }
     .quick-link-sub { color: var(--muted); font-size: 10px; font-weight: 650; }
     .empty-state { color: var(--muted); font-size: 12px; font-weight: 600; }
-    body[data-theme="dark"] .stat-label,
-    body[data-theme="dark"] .weekly-chart-title,
-    body[data-theme="dark"] .weekly-bar-label,
-    body[data-theme="dark"] .status-text,
-    body[data-theme="dark"] .upcoming-date,
-    body[data-theme="dark"] .stat-foot,
-    body[data-theme="dark"] .weekly-chart-caption,
-    body[data-theme="dark"] .panel-subtitle,
-    body[data-theme="dark"] .quick-link-sub,
-    body[data-theme="dark"] .empty-state { color: #d0cfe0; }
-    body[data-theme="dark"] .stat-card,
-    body[data-theme="dark"] .panel { border-color: var(--line); background: var(--paper); }
-    body[data-theme="dark"] .upcoming-row:hover,
-    body[data-theme="dark"] .quick-link:hover { background: #2b2a43; }
-    body[data-theme="dark"] .complete-ring .ring-track { stroke: #414158; }
-    body[data-theme="dark"] .weekly-bar { background: #454260; }
-    body[data-theme="dark"] .weekly-bar.today { background: #9689ff; }
-    body[data-theme="dark"] .calendar-mark,
-    body[data-theme="dark"] .quick-link-icon { color: #d3ceff; background: #383451; }
-    body[data-theme="dark"] .count-chip { color: #d6d1ff; background: #383451; }
     @media (max-width: 1050px) {
         .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(130px, auto)); }
         .dashboard-columns { grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr); }
@@ -315,11 +295,6 @@
             <a class="quick-link" href="{{ route('tasks.create') }}">
                 <span class="quick-link-icon">＋</span>
                 <span><span class="quick-link-text">Tambah tugas</span><span class="quick-link-sub"></span></span>
-                <span class="quick-arrow">→</span>
-            </a>
-            <a class="quick-link" href="{{ route('quizzes.index') }}">
-                <span class="quick-link-icon">✎</span>
-                <span><span class="quick-link-text">Latihan soal</span><span class="quick-link-sub"></span></span>
                 <span class="quick-arrow">→</span>
             </a>
         </nav>

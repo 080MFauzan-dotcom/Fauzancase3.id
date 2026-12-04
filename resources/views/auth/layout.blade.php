@@ -91,23 +91,6 @@
             align-self: center;
             padding: 56px clamp(28px, 5vw, 64px);
         }
-        .auth-theme-toggle {
-            position: absolute;
-            top: 28px;
-            right: 30px;
-            width: 40px;
-            height: 40px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--auth-border);
-            border-radius: 12px;
-            color: var(--auth-ink);
-            background: var(--auth-bg);
-            font-size: 17px;
-            cursor: pointer;
-            transition: background .18s, border-color .18s, transform .18s;
-        }
-        .auth-theme-toggle:hover { transform: translateY(-1px); border-color: #968bea; }
         h1 { margin: 0; color: var(--auth-ink); font-size: 32px; letter-spacing: -1px; }
         .subtitle { margin: 10px 0 30px; color: var(--auth-muted); font-size: 16px; font-weight: 500; line-height: 1.65; }
         label { display: block; margin: 19px 0 7px; color: var(--auth-ink); font-size: 15px; font-weight: 750; }
@@ -175,16 +158,6 @@
             text-decoration: none;
             cursor: pointer;
         }
-        .auth-card .auth-theme-toggle {
-            width: 40px;
-            height: 40px;
-            display: grid;
-            padding: 0;
-            border: 1px solid var(--auth-border);
-            color: var(--auth-ink);
-            background: var(--auth-bg);
-            font-size: 17px;
-        }
         .input-icon-wrap .password-toggle {
             width: 36px;
             height: 36px;
@@ -208,18 +181,6 @@
         .alert { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #f3d0cc; border-radius: 11px; color: #9f302a; background: #fff2f0; font-size: 14px; line-height: 1.6; }
         .remember { display: flex; align-items: center; gap: 9px; margin-top: 16px; color: var(--auth-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
         .remember input { width: 16px; height: 16px; margin: 0; accent-color: #6254dc; }
-        body[data-theme="dark"] {
-            color-scheme: dark;
-            --auth-bg: #171725;
-            --auth-ink: #f0effa;
-            --auth-muted: #b2b1c5;
-            --auth-border: #414157;
-            --auth-input: #202033;
-        }
-        body[data-theme="dark"] .input-icon { color: #b2b1c5; }
-        body[data-theme="dark"] .password-toggle { color: #c1c0d2; }
-        body[data-theme="dark"] .password-toggle:hover { color: #ddd9ff; background: #34324c; }
-        body[data-theme="dark"] .link { color: #b9b0ff; }
         :focus-visible { outline: 3px solid #8274e988; outline-offset: 3px; }
         @media (max-width: 790px) {
             .auth-shell { grid-template-columns: 1fr; }
@@ -237,7 +198,6 @@
             .auth-showcase p { font-size: 13px; }
             .study-card { padding: 15px; }
             .auth-card { padding: 48px 24px 35px; }
-            .auth-theme-toggle { top: 12px; right: 19px; width: 36px; height: 36px; }
             h1 { font-size: 28px; }
         }
     </style>
@@ -262,26 +222,6 @@
     </div>
     <script>
         (function () {
-            var themeButton = document.querySelector('.auth-theme-toggle');
-            var theme = localStorage.getItem('belajar-id-theme') || 'light';
-
-            function applyTheme(value) {
-                document.body.dataset.theme = value;
-                if (themeButton) {
-                    themeButton.querySelector('span').textContent = value === 'dark' ? '☀' : '☾';
-                    themeButton.setAttribute('aria-label', value === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-                }
-            }
-
-            applyTheme(theme);
-            if (themeButton) {
-                themeButton.addEventListener('click', function () {
-                    theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-                    localStorage.setItem('belajar-id-theme', theme);
-                    applyTheme(theme);
-                });
-            }
-
             var passwordToggle = document.querySelector('.password-toggle');
             if (passwordToggle) {
                 passwordToggle.addEventListener('click', function () {

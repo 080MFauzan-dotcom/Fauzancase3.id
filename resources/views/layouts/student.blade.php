@@ -61,8 +61,6 @@
         .topbar-user strong { overflow: hidden; color: var(--ink); font-size: 15px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
         .topbar-right { display: flex; align-items: center; gap: 9px; }
         .topbar-actions { display: flex; align-items: center; gap: 8px; }
-        .theme-toggle { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--paper); font-size: 16px; cursor: pointer; transition: background .16s, border-color .16s, transform .16s; }
-        .theme-toggle:hover { transform: translateY(-1px); border-color: #bcb5f2; }
         .topbar-add { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid #5548d2; border-radius: 11px; color: white; background: #6254dc; font-size: 13px; font-weight: 750; transition: background .16s, transform .16s; }
         .topbar-add:hover { transform: translateY(-1px); background: #4c3fd2; }
         .top-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: #5f6074; background: white; }
@@ -146,67 +144,6 @@
         .flash-success { color: #287c5b; background: #e9f8f0; }
         .flash-error { color: #aa4b4b; background: #fff0ef; }
         .flash ul { margin: 6px 0 0; padding-left: 18px; }
-        body[data-theme="dark"] {
-            color-scheme: dark;
-            --ink: #eeedf8;
-            --muted: #aaa9be;
-            --line: #37374d;
-            --paper: #242438;
-            --canvas: #171725;
-            --sidebar: #11111f;
-        }
-        body[data-theme="dark"] .workspace { color: var(--ink); }
-        body[data-theme="dark"] .top-icon,
-        body[data-theme="dark"] .theme-toggle,
-        body[data-theme="dark"] .date-chip,
-        body[data-theme="dark"] .panel,
-        body[data-theme="dark"] .stat-card,
-        body[data-theme="dark"] .profile-panel,
-        body[data-theme="dark"] .filter-panel,
-        body[data-theme="dark"] .question-card,
-        body[data-theme="dark"] .quiz-intro,
-        body[data-theme="dark"] .submit-quiz {
-            border-color: var(--line);
-            color: var(--ink);
-            background: var(--paper);
-        }
-        body[data-theme="dark"] .page-heading h1,
-        body[data-theme="dark"] .panel-title,
-        body[data-theme="dark"] .stat-number,
-        body[data-theme="dark"] .task-name,
-        body[data-theme="dark"] .upcoming-title,
-        body[data-theme="dark"] .profile-panel-head h3,
-        body[data-theme="dark"] .profile-fact span:last-child,
-        body[data-theme="dark"] .question-prompt,
-        body[data-theme="dark"] .subject-card h3 {
-            color: var(--ink);
-        }
-        body[data-theme="dark"] .field-control,
-        body[data-theme="dark"] .form-control,
-        body[data-theme="dark"] .filter-input,
-        body[data-theme="dark"] .profile-input,
-        body[data-theme="dark"] .task-table th,
-        body[data-theme="dark"] .task-table td,
-        body[data-theme="dark"] .choice-option,
-        body[data-theme="dark"] .subject-card {
-            border-color: var(--line);
-            color: var(--ink);
-            background: #1d1d30;
-        }
-        body[data-theme="dark"] .task-row,
-        body[data-theme="dark"] .upcoming-row,
-        body[data-theme="dark"] .profile-panel-head,
-        body[data-theme="dark"] .profile-fact {
-            border-color: var(--line);
-        }
-        body[data-theme="dark"] .quick-link { border-color: var(--line); }
-        body[data-theme="dark"] .quick-link:hover { background: #2b2a43; }
-        body[data-theme="dark"] .quick-link-text,
-        body[data-theme="dark"] .task-table .task-name { color: var(--ink); }
-        body[data-theme="dark"] .task-table tbody tr:hover { background: #2b2a43; }
-        body[data-theme="dark"] .choice-option:hover { background: #2b2a43; }
-        body[data-theme="dark"] .progress-track { background: #38384e; }
-        body[data-theme="dark"] .progress-track::-webkit-progress-bar { background: #38384e; }
         @media (max-width: 1100px) {
             .app-shell { grid-template-columns: 215px minmax(0, 1fr); }
             .workspace { padding-right: 25px; padding-left: 25px; }
@@ -345,7 +282,6 @@
             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
             <a class="nav-link {{ request()->routeIs('tasks.index', 'tasks.edit') ? 'active' : '' }}" href="{{ route('tasks.index') }}"><span class="nav-icon">▤</span>Daftar tugas</a>
             <a class="nav-link {{ request()->routeIs('tasks.create') ? 'active' : '' }}" href="{{ route('tasks.create') }}"><span class="nav-icon">＋</span>Tambah tugas</a>
-            <a class="nav-link {{ request()->routeIs('quizzes.*') ? 'active' : '' }}" href="{{ route('quizzes.index') }}"><span class="nav-icon">></span>Latihan soal</a>
             <a class="nav-link {{ request()->routeIs('tasks.trash') ? 'active' : '' }}" href="{{ route('tasks.trash') }}"><span class="nav-icon">♧</span>Sampah</a>
         </nav>
         <div class="sidebar-bottom">
@@ -390,9 +326,6 @@
                 </div>
                 <div class="topbar-right">
                     <div class="topbar-actions">
-                        <button class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Ganti tema">
-                            <span aria-hidden="true">☾</span>
-                        </button>
                         <a class="topbar-add" href="{{ route('tasks.create') }}"><span class="topbar-add-icon" aria-hidden="true">＋</span><span class="topbar-add-label">Tugas Baru</span></a>
                     </div>
                 </div>
@@ -403,24 +336,5 @@
         </div>
     </main>
 </div>
-<script>
-    (function () {
-        var themeButton = document.querySelector('.theme-toggle');
-        var savedTheme = localStorage.getItem('belajar-id-theme') || 'light';
-
-        function applyTheme(theme) {
-            document.body.dataset.theme = theme;
-            themeButton.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
-            themeButton.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-        }
-
-        applyTheme(savedTheme);
-        themeButton.addEventListener('click', function () {
-            var nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('belajar-id-theme', nextTheme);
-            applyTheme(nextTheme);
-        });
-    }());
-</script>
 </body>
 </html>
